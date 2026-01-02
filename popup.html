@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Lead Extractor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>LinkedIn Lead Extractor</h1>
+    </div>
+    
+    <div class="status-section">
+      <div id="status" class="status idle">Ready</div>
+      <div id="count" class="count">0 leads extracted</div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">Start Scraping</button>
+      <button id="stopBtn" class="btn btn-secondary" disabled>Stop Scraping</button>
+      <button id="exportBtn" class="btn btn-success" disabled>Export to CSV</button>
+      <button id="syncBtn" class="btn btn-info" title="Sync with stored data">🔄 Sync</button>
+      <button id="clearBtn" class="btn btn-danger">Clear Data</button>
+    </div>
+
+    <div class="info-section">
+      <p class="info-text">
+        <strong>Instructions:</strong><br>
+        1. Navigate to LinkedIn search results page<br>
+        2. Apply your filters and keywords<br>
+        3. Click "Start Scraping" to begin extraction<br>
+        4. The extension will automatically scroll, collect data, and move to next pages<br>
+        5. Click "Export to CSV" when done
+      </p>
+    </div>
+
+    <div class="settings-section">
+      <label for="pageDelay">Page Delay (seconds):</label>
+      <input type="number" id="pageDelay" min="3" max="30" value="5" style="width: 60px; padding: 5px; margin-left: 10px;">
+      <small style="display: block; margin-top: 5px; color: #666; font-size: 11px;">Delay between page switches (3-30 seconds)</small>
+    </div>
+
+    <div class="progress-section" id="progressSection" style="display: none;">
+      <div class="progress-bar">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+      <div id="progressText" class="progress-text">Processing...</div>
+    </div>
+
+    <div class="data-preview" id="dataPreview" style="display: none;">
+      <h3>Recent Extractions:</h3>
+      <div id="previewList" class="preview-list"></div>
+    </div>
+
+    <div class="log-section" id="logSection">
+      <div class="log-header">
+        <h3>Activity Log</h3>
+        <button id="clearLogBtn" class="btn-clear-log" title="Clear Log">Clear</button>
+      </div>
+      <div id="logContainer" class="log-container"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
